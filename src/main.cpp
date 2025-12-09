@@ -4,6 +4,7 @@
 
 #include "math_utils.h"
 #include "memory_demo.h"
+#include "thread_demo.h"
 
 int main(int argc, char* argv[]) {
     std::cout << "=== Modern C++ Learning Project ===" << '\n';
@@ -30,6 +31,11 @@ int main(int argc, char* argv[]) {
     // Memory management demonstrations
     if (argc > 1 && args[1] == "memory") {
         MemoryDemo::runAll();
+    }
+
+    // Threading demonstrations
+    if (argc > 1 && args[1] == "threads") {
+        ThreadDemo::runAll();
     }
 
     return 0;

@@ -33,11 +33,16 @@ endif()
 set(SOURCES
     src/math_utils.cpp
     src/memory_demo.cpp
+    src/thread_demo.cpp
 )
 
 # Create a library from math_utils so both app and tests can use it
 add_library(math_utils_lib ${SOURCES})
 target_include_directories(math_utils_lib PUBLIC ${CMAKE_SOURCE_DIR}/include)
+
+# Link threading library
+find_package(Threads REQUIRED)
+target_link_libraries(math_utils_lib PUBLIC Threads::Threads)
 
 # Executable (main app)
 add_executable(myapp src/main.cpp)
@@ -63,6 +68,7 @@ FetchContent_MakeAvailable(googletest)
 add_executable(tests
     tests/test_math_utils.cpp
     tests/test_memory.cpp
+    tests/test_threads.cpp
 )
 
 target_link_libraries(tests
